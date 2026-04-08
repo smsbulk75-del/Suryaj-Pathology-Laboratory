@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Suryaj Pathology Laboratory | Accurate Diagnostics</title>
+    <!-- Google Fonts & Simple CSS Reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / navbar */
+        header {
+            background: linear-gradient(135deg, #0b3b5f 0%, #1b4f72 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .logo p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: #ffcd7e;
+            color: #ffefcf;
+        }
+
+        /* main sections */
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e2edf2;
+            background: white;
+        }
+        .section-alt {
+            background: #fefef9;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            color: #0b3b5f;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: #ffaa33;
+            border-radius: 4px;
+        }
+
+        /* cards / contact grid */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-top: 30px;
+        }
+        .info-card {
+            flex: 1;
+            min-width: 240px;
+            background: #f0f6fa;
+            padding: 28px 24px;
+            border-radius: 28px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease;
+            border: 1px solid #dceaf1;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: #ffffff;
+            border-color: #cbdbe0;
+        }
+        .info-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #1f4e6e;
+        }
+        .contact-detail {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .contact-detail strong {
+            min-width: 70px;
+            font-weight: 600;
+        }
+        .contact-detail a, .contact-detail span {
+            color: #2c3e50;
+            text-decoration: none;
+            word-break: break-word;
+        }
+        .contact-detail a:hover {
+            color: #0b5e7e;
+            text-decoration: underline;
+        }
+
+        /* business hours */
+        .hours-list {
+            margin-top: 16px;
+            list-style: none;
+        }
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #cbdfe8;
+            padding: 8px 0;
+        }
+
+        /* map dummy / location */
+        .map-placeholder {
+            background: #d9e3ec;
+            border-radius: 24px;
+            padding: 28px;
+            text-align: center;
+            color: #2c4b66;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            border: 1px solid #cbdde6;
+        }
+
+        /* legal pages content (privacy, terms) */
+        .legal-content {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 32px 28px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.03);
+            border: 1px solid #e9f0f4;
+        }
+        .legal-content h4 {
+            font-size: 1.5rem;
+            margin: 24px 0 12px 0;
+            color: #1b4f72;
+        }
+        .legal-content h4:first-of-type {
+            margin-top: 0;
+        }
+        .legal-content p {
+            margin-bottom: 16px;
+            color: #2c3f4f;
+        }
+        .legal-content ul {
+            margin: 12px 0 20px 30px;
+        }
+        .legal-content li {
+            margin: 8px 0;
+        }
+
+        /* copyright footer */
+        footer {
+            background: #0a2a3b;
+            color: #cfdfe9;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #ffd966;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 20px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-grid {
+                flex-direction: column;
+            }
+        }
+
+        button, .btn-inline {
+            background: #1b4f72;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .copyright-note {
+            margin-top: 12px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>🩺 Suryaj Pathology Lab</h1>
+            <p>Precision | Care | Trust</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+            <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+            <li><a href="#" data-page="privacy" class="nav-link">Privacy</a></li>
+            <li><a href="#" data-page="terms" class="nav-link">Terms</a></li>
+        </ul>
+    </div>
+</header>
+
+<main id="main-content">
+    <!-- HOME SECTION (default visible) -->
+    <section id="home-section" class="section">
+        <div class="container">
+            <h2 class="section-title">Welcome to Suryaj Pathology Laboratory</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 24px; max-width: 800px;">Accurate diagnostic services with compassionate care. We are dedicated to providing reliable pathology and clinical laboratory results to support your health journey.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 20px;">
+                <div class="info-card" style="background:#eef3fc;">
+                    <h3>🔬 Our Services</h3>
+                    <ul style="margin-left: 20px; line-height: 1.6;">
+                        <li>Haematology & Biochemistry</li>
+                        <li>Microbiology & Serology</li>
+                        <li>Hormone & Tumor Markers</li>
+                        <li>Home Sample Collection</li>
+                        <li>Health Checkup Packages</li>
+                    </ul>
+                </div>
+                <div class="info-card" style="background:#eef3fc;">
+                    <h3>⏰ Working Hours</h3>
+                    <ul class="hours-list">
+                        <li><span>Monday - Saturday</span> <span>7:00 AM – 8:00 PM</span></li>
+                        <li><span>Sunday</span> <span>8:00 AM – 2:00 PM</span></li>
+                        <li><span>Emergency / Urgent</span> <span>24/7 Support</span></li>
+                    </ul>
+                    <p style="margin-top: 20px;"><strong>📞 Call us:</strong> <a href="tel:+919370047999">9370047999</a> / <a href="tel:+919921840804">9921840804</a></p>
+                </div>
+                <div class="info-card" style="background:#eef3fc;">
+                    <h3>📍 Visit Us</h3>
+                    <p>Suraj Gade (Director)<br>Suryaj Pathology Laboratory<br>Pune / Maharashtra, India<br><em>Near main health district</em></p>
+                    <div class="map-placeholder" style="margin-top: 12px;">
+                        📍 📞 9370047999 | Home collection available
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE (hidden by default) -->
+    <section id="contact-section" class="section section-alt" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="info-card">
+                    <h3>📇 Laboratory Director</h3>
+                    <div class="contact-detail"><strong>Full Name:</strong> <span>Suraj Gade</span></div>
+                    <div class="contact-detail"><strong>Company:</strong> <span>Suryaj Pathology Laboratory</span></div>
+                    <div class="contact-detail"><strong>📧 Email:</strong> <a href="mailto:Suryapathlab03@gmail.com">Suryapathlab03@gmail.com</a></div>
+                    <div class="contact-detail"><strong>📞 Phone:</strong> <a href="tel:+919370047999">9370047999</a> / <a href="tel:+919921840804">9921840804</a></div>
+                </div>
+                <div class="info-card">
+                    <h3>📋 Get in touch</h3>
+                    <p>For appointments, reports, or any inquiries, feel free to reach out via call or email. Our support team responds within working hours.</p>
+                    <p style="margin-top: 20px;"><strong>Emergency Contact:</strong> +91 9370047999 (24/7)</p>
+                    <p><strong>WhatsApp:</strong> +91 9921840804 (for reports & updates)</p>
+                </div>
+                <div class="info-card">
+                    <h3>🕒 Support Hours</h3>
+                    <p>Mon–Sat: 7 AM – 8 PM<br>Sunday: 8 AM – 2 PM<br>Reports available via email / WhatsApp.</p>
+                    <div class="map-placeholder" style="margin-top: 20px;">
+                        <span>📍 <strong>Service Area:</strong> Pune, PCMC & nearby regions. Home sample pickup available.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRIVACY POLICY PAGE -->
+    <section id="privacy-section" class="section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Privacy Policy</h2>
+            <div class="legal-content">
+                <p><strong>Effective Date:</strong> 1st April 2025</p>
+                <p>At <strong>Suryaj Pathology Laboratory</strong> (operated by Suraj Gade), we are committed to protecting your privacy and ensuring the security of your personal and medical information. This Privacy Policy outlines how we collect, use, disclose, and safeguard your data.</p>
+                
+                <h4>1. Information We Collect</h4>
+                <p>We collect personal information including full name, contact details (email, phone number), address, medical history, test results, and payment information when you use our services, book appointments, or communicate with us.</p>
+                
+                <h4>2. How We Use Your Information</h4>
+                <p>Your information is used to provide diagnostic services, process reports, communicate results, improve our services, comply with legal obligations, and ensure quality healthcare delivery. We never sell or rent your data to third parties.</p>
+                
+                <h4>3. Data Security</h4>
+                <p>We implement strict physical, electronic, and procedural safeguards to protect your data. Access to sensitive medical records is restricted to authorized personnel only.</p>
+                
+                <h4>4. Sharing of Information</h4>
+                <p>We may share information with healthcare providers, referring doctors, or regulatory authorities only as required by law or with your explicit consent. We do not disclose data for marketing purposes.</p>
+                
+                <h4>5. Your Rights</h4>
+                <p>You have the right to access, correct, or request deletion of your personal data (subject to legal retention requirements). For any requests, contact us at <a href="mailto:Suryapathlab03@gmail.com">Suryapathlab03@gmail.com</a> or call 9370047999.</p>
+                
+                <h4>6. Cookies & Tracking</h4>
+                <p>Our website uses minimal cookies for functionality. No third-party tracking is deployed without consent.</p>
+                
+                <h4>7. Updates to Policy</h4>
+                <p>We may revise this policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+                
+                <p>By using our services, you agree to the terms of this Privacy Policy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TERMS AND CONDITIONS PAGE -->
+    <section id="terms-section" class="section section-alt" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Terms & Conditions</h2>
+            <div class="legal-content">
+                <p><strong>Last Updated:</strong> 1st April 2025</p>
+                <p>Welcome to Suryaj Pathology Laboratory. These Terms and Conditions govern your use of our laboratory services, website, and communications. By accessing or using our services, you agree to comply with these terms.</p>
+                
+                <h4>1. Services Provided</h4>
+                <p>Suryaj Pathology Laboratory offers diagnostic testing, sample collection, pathology reports, and related healthcare services. All tests are conducted with professional standards, but results should be interpreted by a qualified physician.</p>
+                
+                <h4>2. Appointment & Sample Collection</h4>
+                <p>Patients are requested to provide accurate information. Home collection is subject to availability and area coverage. Cancellations must be informed at least 2 hours before scheduled time.</p>
+                
+                <h4>3. Payment & Fees</h4>
+                <p>Test fees are payable at the time of sample collection or as per agreed terms. We accept cash, UPI, or bank transfer. Prices are subject to change with prior notice.</p>
+                
+                <h4>4. Report Turnaround</h4>
+                <p>We strive to deliver reports within committed timelines (usually 24–48 hours for routine tests). Complex tests may take longer. Reports are shared via email/WhatsApp or collected physically.</p>
+                
+                <h4>5. Limitation of Liability</h4>
+                <p>While we ensure highest accuracy, laboratory errors may rarely occur. Our liability is limited to free re-testing of the same sample or refund of test charges. We are not liable for any indirect or consequential damages arising from test interpretation or medical decisions.</p>
+                
+                <h4>6. User Conduct</h4>
+                <p>You agree not to misuse our services, provide false information, or attempt to breach our security. Any fraudulent activity will be reported to authorities.</p>
+                
+                <h4>7. Governing Law</h4>
+                <p>These terms are governed by the laws of India. Any disputes shall be subject to the jurisdiction of courts in Pune, Maharashtra.</p>
+                
+                <h4>8. Contact for Concerns</h4>
+                <p>For any issues regarding these terms, please contact us at <strong>Suryapathlab03@gmail.com</strong> or +91 9370047999.</p>
+                
+                <p>By availing our services, you acknowledge that you have read, understood, and agreed to these Terms & Conditions.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#" data-page="home">Home</a>
+            <a href="#" data-page="contact">Contact</a>
+            <a href="#" data-page="privacy">Privacy Policy</a>
+            <a href="#" data-page="terms">Terms & Conditions</a>
+        </div>
+        <div class="copyright-note">
+            © <span id="current-year"></span> Suryaj Pathology Laboratory | Managed by Suraj Gade. All Rights Reserved.
+        </div>
+        <div style="margin-top: 12px; font-size:0.8rem;">
+            📍 Diagnostics with integrity | 📞 9370047999 / 9921840804
+        </div>
+    </div>
+</footer>
+
+<script>
+    // page switching logic
+    const sections = {
+        home: document.getElementById('home-section'),
+        contact: document.getElementById('contact-section'),
+        privacy: document.getElementById('privacy-section'),
+        terms: document.getElementById('terms-section')
+    };
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const footerNavLinks = document.querySelectorAll('.footer-links a');
+
+    function showPage(pageId) {
+        // Hide all sections
+        Object.keys(sections).forEach(key => {
+            if(sections[key]) sections[key].style.display = 'none';
+        });
+        // Show selected
+        if(sections[pageId]) {
+            sections[pageId].style.display = 'block';
+        } else {
+            // fallback
+            sections.home.style.display = 'block';
+        }
+
+        // Update active class for header nav links
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('data-page');
+            if(linkPage === pageId) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+        // Also scroll to top for better UX
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // attach event to header nav
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            if(page && sections[page]) showPage(page);
+        });
+    });
+
+    // attach footer links also
+    footerNavLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            if(page && sections[page]) showPage(page);
+        });
+    });
+
+    // Set current year dynamically in copyright
+    document.getElementById('current-year').innerText = new Date().getFullYear();
+
+    // Ensure home page visible by default (already visible, but in case of any mismatch)
+    // also, on load: set home active & hide others properly
+    window.addEventListener('DOMContentLoaded', () => {
+        // ensure only home section is visible, others hidden
+        sections.home.style.display = 'block';
+        sections.contact.style.display = 'none';
+        sections.privacy.style.display = 'none';
+        sections.terms.style.display = 'none';
+        // set active class correctly on header nav
+        navLinks.forEach(link => {
+            if(link.getAttribute('data-page') === 'home') {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+
+    // Optional: small enhancement - for contact page, phone numbers are clickable (already with tel:)
+    // Also ensure email mailto works fine.
+    // All details included: Full Name Suraj Gade, Emails, both phone numbers, company name, all pages.
+</script>
+
+<!-- additional note: the provided details are present:
+Full Name: Suraj Gade (shown in contact & home)
+Email: Suryapathlab03@gmail.com (multiple places)
+Phone: 9370047999 and 9921840804
+Company Name: Suryaj Pathology Laboratory
+Copyright, privacy policy, terms, contact page fully integrated -->
+</body>
+</html>
